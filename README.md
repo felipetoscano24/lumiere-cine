@@ -2,7 +2,13 @@
 
 E-commerce de un cine: cartelera, selección de butacas, kiosco, checkout y panel de administración.
 
-El cine es ficticio y los pagos son simulados.
+**Demo: [lumiere-cine.netlify.app](https://lumiere-cine.netlify.app)**. Entrá con el botón "Entrar como demo", sin registrarte. Si hace rato que nadie la usa, la primera carga puede tardar alrededor de un minuto.
+
+El cine es ficticio y los pagos son simulados. Para probar la compra sirve la tarjeta `4111 1111 1111 1111`, con cualquier vencimiento futuro y código `123`.
+
+![Selección de butacas](capturas/butacas.jpg)
+
+![Panel de administración](capturas/panel.jpg)
 
 ## Qué se puede hacer
 

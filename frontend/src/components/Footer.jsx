@@ -33,7 +33,6 @@ const Footer = ({ haySesion = false }) => {
       </div>
 
       <div className="footer_base">
-        <p>© 2026 Lumière Cine. Todos los derechos reservados.</p>
         <p>Proyecto de portfolio: el cine es ficticio y los pagos son simulados.</p>
       </div>
     </footer>
