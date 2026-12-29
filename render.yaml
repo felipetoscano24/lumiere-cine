@@ -1,0 +1,25 @@
+services:
+  - type: web
+    name: lumiere-cine-api
+    runtime: docker
+    plan: free
+    region: virginia
+    rootDir: backend
+    healthCheckPath: /actuator/health
+    envVars:
+      - key: DB_URL
+        sync: false
+      - key: DB_USERNAME
+        sync: false
+      - key: DB_PASSWORD
+        sync: false
+      - key: JWT_SECRET
+        generateValue: true
+      - key: FRONT_URL
+        sync: false
+      - key: MAIL_USERNAME
+        sync: false
+      - key: MAILJET_KEY
+        sync: false
+      - key: MAILJET_SECRET
+        sync: false
