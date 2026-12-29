@@ -5,6 +5,115 @@
 
 # Los pedidos al back pasan por Netlify, igual que con el proxy de Vite en desarrollo.
 # Si Render asigna otra dirección, hay que cambiarla en todos.
+# Cada ruta va dos veces: con "/*" sola, Netlify manda "/funciones/" con barra al final y Spring responde 404.
+
+[[redirects]]
+  from = "/peliculas"
+  to = "https://lumiere-cine-api.onrender.com/peliculas"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/peliculas/*"
+  to = "https://lumiere-cine-api.onrender.com/peliculas/:splat"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/funciones"
+  to = "https://lumiere-cine-api.onrender.com/funciones"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/funciones/*"
+  to = "https://lumiere-cine-api.onrender.com/funciones/:splat"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/productos"
+  to = "https://lumiere-cine-api.onrender.com/productos"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/productos/*"
+  to = "https://lumiere-cine-api.onrender.com/productos/:splat"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/asientos"
+  to = "https://lumiere-cine-api.onrender.com/asientos"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/asientos/*"
+  to = "https://lumiere-cine-api.onrender.com/asientos/:splat"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/ordenes"
+  to = "https://lumiere-cine-api.onrender.com/ordenes"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/ordenes/*"
+  to = "https://lumiere-cine-api.onrender.com/ordenes/:splat"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/salas"
+  to = "https://lumiere-cine-api.onrender.com/salas"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/salas/*"
+  to = "https://lumiere-cine-api.onrender.com/salas/:splat"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/categorias"
+  to = "https://lumiere-cine-api.onrender.com/categorias"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/categorias/*"
+  to = "https://lumiere-cine-api.onrender.com/categorias/:splat"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/descuentos"
+  to = "https://lumiere-cine-api.onrender.com/descuentos"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/descuentos/*"
+  to = "https://lumiere-cine-api.onrender.com/descuentos/:splat"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/favoritos"
+  to = "https://lumiere-cine-api.onrender.com/favoritos"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/favoritos/*"
+  to = "https://lumiere-cine-api.onrender.com/favoritos/:splat"
+  status = 200
+  force = true
 
 [[redirects]]
   from = "/api/*"
@@ -19,30 +128,6 @@
   force = true
 
 [[redirects]]
-  from = "/peliculas/*"
-  to = "https://lumiere-cine-api.onrender.com/peliculas/:splat"
-  status = 200
-  force = true
-
-[[redirects]]
-  from = "/funciones/*"
-  to = "https://lumiere-cine-api.onrender.com/funciones/:splat"
-  status = 200
-  force = true
-
-[[redirects]]
-  from = "/productos/*"
-  to = "https://lumiere-cine-api.onrender.com/productos/:splat"
-  status = 200
-  force = true
-
-[[redirects]]
-  from = "/asientos/*"
-  to = "https://lumiere-cine-api.onrender.com/asientos/:splat"
-  status = 200
-  force = true
-
-[[redirects]]
   from = "/entradas/*"
   to = "https://lumiere-cine-api.onrender.com/entradas/:splat"
   status = 200
@@ -51,36 +136,6 @@
 [[redirects]]
   from = "/users/*"
   to = "https://lumiere-cine-api.onrender.com/users/:splat"
-  status = 200
-  force = true
-
-[[redirects]]
-  from = "/ordenes/*"
-  to = "https://lumiere-cine-api.onrender.com/ordenes/:splat"
-  status = 200
-  force = true
-
-[[redirects]]
-  from = "/salas/*"
-  to = "https://lumiere-cine-api.onrender.com/salas/:splat"
-  status = 200
-  force = true
-
-[[redirects]]
-  from = "/categorias/*"
-  to = "https://lumiere-cine-api.onrender.com/categorias/:splat"
-  status = 200
-  force = true
-
-[[redirects]]
-  from = "/descuentos/*"
-  to = "https://lumiere-cine-api.onrender.com/descuentos/:splat"
-  status = 200
-  force = true
-
-[[redirects]]
-  from = "/favoritos/*"
-  to = "https://lumiere-cine-api.onrender.com/favoritos/:splat"
   status = 200
   force = true
 
