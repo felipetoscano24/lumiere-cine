@@ -1,0 +1,57 @@
+package com.uade.tpo.demo.controllers;
+
+import org.springframework.web.bind.annotation.RequestBody;
+
+import org.springframework.web.bind.annotation.PostMapping;
+
+import com.uade.tpo.demo.entity.dto.EnvioMailRequest;
+
+import com.uade.tpo.demo.entity.Usuario;
+import com.uade.tpo.demo.entity.dto.OrdenResponse;
+import com.uade.tpo.demo.exceptions.OrdenAccesoDenegadoException;
+import com.uade.tpo.demo.exceptions.OrdenNotFoundException;
+import com.uade.tpo.demo.service.OrdenService;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.ResponseEntity;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
+import org.springframework.web.bind.annotation.*;
+
+import java.util.List;
+
+@RestController
+@RequestMapping("/ordenes")
+public class OrdenController {
+
+    @Autowired
+    private OrdenService ordenService;
+
+    // GET /ordenes/{id} -> Obtener orden por su ID (solo el dueño o un ADMIN)
+    @GetMapping("/{id}")
+    public ResponseEntity<OrdenResponse> obtenerPorId(@PathVariable Long id, @AuthenticationPrincipal Usuario usuario)
+            throws OrdenAccesoDenegadoException, OrdenNotFoundException {
+        OrdenResponse orden = ordenService.getOrdenResponseById(id, usuario);
+        return ResponseEntity.ok(orden);
+    }
+
+    // GET /ordenes/mis-ordenes -> Historial de ordenes del usuario autenticado
+    @GetMapping("/mis-ordenes")
+    public ResponseEntity<List<OrdenResponse>> obtenerMisOrdenes(@AuthenticationPrincipal Usuario usuario) {
+        List<OrdenResponse> ordenes = ordenService.getOrdenesResponseByUsuarioId(usuario.getId());
+        return ResponseEntity.ok(ordenes);
+    }
+
+    // POST /ordenes/{id}/mail -> Manda las entradas de la orden al mail que escribio el comprador
+    @PostMapping("/{id}/mail")
+    public ResponseEntity<Void> enviarPorMail(@PathVariable Long id, @RequestBody EnvioMailRequest request,
+            @AuthenticationPrincipal Usuario usuario) throws OrdenAccesoDenegadoException, OrdenNotFoundException {
+        ordenService.enviarPorMail(id, request.getEmail(), usuario);
+        return ResponseEntity.noContent().build();
+    }
+
+    // GET /ordenes -> Listado de todas las ordenes (panel admin, ver SecurityConfig)
+    @GetMapping
+    public ResponseEntity<List<OrdenResponse>> obtenerTodas(@AuthenticationPrincipal Usuario usuario) {
+        List<OrdenResponse> ordenes = ordenService.getAllOrdenesResponse(usuario);
+        return ResponseEntity.ok(ordenes);
+    }
+}

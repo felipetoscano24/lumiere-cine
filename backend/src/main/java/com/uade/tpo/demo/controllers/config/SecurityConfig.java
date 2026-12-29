@@ -1,0 +1,96 @@
+package com.uade.tpo.demo.controllers.config;
+
+import org.springframework.context.annotation.Bean;
+import org.springframework.context.annotation.Configuration;
+import org.springframework.http.HttpMethod;
+import org.springframework.security.authentication.AuthenticationProvider;
+import org.springframework.security.config.Customizer;
+import org.springframework.security.config.annotation.web.builders.HttpSecurity;
+import org.springframework.security.config.annotation.web.configuration.EnableWebSecurity;
+import org.springframework.security.config.annotation.web.configurers.AbstractHttpConfigurer;
+import org.springframework.security.web.AuthenticationEntryPoint;
+import org.springframework.security.web.SecurityFilterChain;
+import org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter;
+
+import jakarta.servlet.http.HttpServletResponse;
+
+import static org.springframework.security.config.http.SessionCreationPolicy.STATELESS;
+import org.springframework.web.cors.CorsConfiguration;
+import org.springframework.web.cors.CorsConfigurationSource;
+import org.springframework.web.cors.UrlBasedCorsConfigurationSource;
+import lombok.RequiredArgsConstructor;
+import org.springframework.web.cors.CorsConfiguration;
+import org.springframework.web.cors.UrlBasedCorsConfigurationSource;
+
+
+import java.util.List;
+
+@Configuration
+@EnableWebSecurity
+@RequiredArgsConstructor
+public class SecurityConfig {
+
+        private final JwtAuthenticationFilter jwtAuthFilter;
+        private final AuthenticationProvider authenticationProvider;
+
+        // Sin el AuthenticationEntryPoint, falta de token da 403 en vez de 401. Con este bean, sin token y token invalido responden los dos 401.
+        @Bean
+        public AuthenticationEntryPoint authenticationEntryPoint() {
+                return (request, response, authException) -> response
+                                .sendError(HttpServletResponse.SC_UNAUTHORIZED, "No autenticado");
+        }
+
+        // get publico pero alta/edicion/baja, solo ADMIN
+        private static final String[] CATALOGO = {
+                        "/productos/**", "/peliculas/**", "/funciones/**",
+                        "/categorias/**", "/salas/**", "/asientos/**"
+        };
+
+        @Bean
+        public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
+                http
+                        .cors(Customizer.withDefaults())
+                                .csrf(AbstractHttpConfigurer::disable)
+                                .authorizeHttpRequests(req -> req
+                                                .requestMatchers("/api/v1/auth/**").permitAll()
+                                                // Lo usa el front para saber si el server ya desperto.
+                                                .requestMatchers("/actuator/health").permitAll()
+
+                                                
+                                                .requestMatchers(HttpMethod.GET, "/productos/inactivos").hasAnyAuthority("ADMIN", "ADMIN_DEMO")
+
+                                                // /error es el dispatch interno de Tomcat y no lleva el Authorization header,
+                                                // sin este permitAll los errores de negocio salian como 401 en vez de su codigo real.
+                                                .requestMatchers("/error").permitAll()
+
+                                                .requestMatchers(HttpMethod.GET, CATALOGO).permitAll()
+                                                .requestMatchers(HttpMethod.POST, CATALOGO).hasAuthority("ADMIN")
+                                                .requestMatchers(HttpMethod.PUT, CATALOGO).hasAuthority("ADMIN")
+                                                .requestMatchers(HttpMethod.PATCH, CATALOGO).hasAuthority("ADMIN")
+                                                .requestMatchers(HttpMethod.DELETE, CATALOGO).hasAuthority("ADMIN")
+
+                                                
+                                                .requestMatchers(HttpMethod.GET, "/ordenes").hasAnyAuthority("ADMIN", "ADMIN_DEMO")
+                                                .requestMatchers("/ordenes/**").authenticated()
+
+                                               
+                                                .requestMatchers(HttpMethod.GET, "/entradas/funcion/**").permitAll()
+                                                .requestMatchers("/entradas/**").authenticated()
+
+                                                // gestion de codigos de descuento: todo ADMIN (el GET no es publico)
+                                                .requestMatchers(HttpMethod.GET, "/descuentos/**").hasAnyAuthority("ADMIN", "ADMIN_DEMO")
+                                                .requestMatchers("/descuentos/**").hasAuthority("ADMIN")
+
+                                                .requestMatchers("/api/carritos/**", "/api/checkout/**")
+                                                .authenticated()
+
+                                                .anyRequest().authenticated())
+                                .sessionManagement(session -> session.sessionCreationPolicy(STATELESS))
+                                .authenticationProvider(authenticationProvider)
+                                .exceptionHandling(ex -> ex.authenticationEntryPoint(authenticationEntryPoint()))
+                                .addFilterBefore(jwtAuthFilter, UsernamePasswordAuthenticationFilter.class);
+
+                return http.build();
+        }
+
+}
