@@ -9,6 +9,7 @@ import BannerVip from './BannerVip';
 import Filtro from './Filtro';
 import { textoEstreno, tieneFuncionVip } from './funcionesPelicula';
 import './Cartelera.css';
+import { ahoraArgentina } from '../../horaArgentina';
 
 const PeliculaList = () => {
   const dispatch = useDispatch();
@@ -67,7 +68,7 @@ const PeliculaList = () => {
     return true;
   });
 
-  const ahora = new Date();
+  const ahora = ahoraArgentina();
   const peliculasVip = peliculas.filter((p) => tieneFuncionVip(funciones, p.id, ahora));
   const estreno = (id) => textoEstreno(funciones, id, ahora);
   const proximosEstrenos = peliculas.filter((p) => estreno(p.id));

@@ -8,6 +8,7 @@ import BotonAccion from '../ui/BotonAccion';
 import AdminModal from '../ui/AdminModal';
 import VentanaEmergente from '../../ui/VentanaEmergente';
 import { SIN_CONEXION } from '../../../redux/mensajeDeError';
+import { ahoraArgentina } from '../../../horaArgentina';
 
 const FuncionesContainer = () => {
   const dispatch = useDispatch();
@@ -23,8 +24,8 @@ const FuncionesContainer = () => {
   const [errorOperacion, setErrorOperacion] = useState(null);
   const [errorGuardar, setErrorGuardar] = useState(null);
 
-  const fechaHoy = new Date();
-  const fechaManana = new Date();
+  const fechaHoy = ahoraArgentina();
+  const fechaManana = ahoraArgentina();
   fechaManana.setDate(fechaHoy.getDate() + 1);
 
   const formatearValue = (date) => {

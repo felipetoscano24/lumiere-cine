@@ -3,13 +3,14 @@ import { useDispatch, useSelector } from 'react-redux';
 import { fetchCarrito, modificarCantidad, eliminarItem, vaciarCarrito, setVencimiento } from '../../redux/carritoSlice';
 import { fetchFuncion } from '../../redux/carteleraSlice';
 import { SIN_CONEXION } from '../../redux/mensajeDeError';
+import { ahoraArgentina } from '../../horaArgentina';
 
 const informarVencimiento = async (funcionId, dispatch) => {
   let puedeReelegir = false;
   if (funcionId !== null) {
     // GET público, sin token (un token vencido haría que el pedido falle).
     const res = await dispatch(fetchFuncion(funcionId));
-    if (!res.error) puedeReelegir = new Date(res.payload.horario) > new Date();
+    if (!res.error) puedeReelegir = new Date(res.payload.horario) > ahoraArgentina();
   }
   dispatch(setVencimiento({ funcionId, puedeReelegir }));
 };
@@ -39,7 +40,7 @@ const useEdicionCarrito = () => {
   useEffect(() => {
     if (!hayVencimiento) return;
 
-    const espera = vencidoEnBackend ? 0 : Math.max(new Date(expiraEn) - Date.now(), 0);
+    const espera = vencidoEnBackend ? 0 : Math.max(new Date(expiraEn) - ahoraArgentina(), 0);
     const temporizador = setTimeout(
       () => informarVencimiento(funcionRecordada, dispatch),
       espera

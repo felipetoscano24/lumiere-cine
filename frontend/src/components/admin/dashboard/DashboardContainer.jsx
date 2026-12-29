@@ -7,6 +7,7 @@ import TarjetaResumen from '../ordenes/TarjetaResumen';
 import AlertaStockWidget from './AlertaStockWidget';
 import FuncionesHoyWidget from './FuncionesHoyWidget';
 import UltimasOrdenesWidget from './UltimasOrdenesWidget';
+import { ahoraArgentina } from '../../../horaArgentina';
 
 const DashboardContainer = () => {
   const dispatch = useDispatch();
@@ -30,7 +31,7 @@ const DashboardContainer = () => {
     if (funcionesEstado === 'inicial' && errorFunciones === null) dispatch(fetchFunciones());
   }, [dispatch, funcionesEstado, errorFunciones]);
 
-  const fecha = new Date();
+  const fecha = ahoraArgentina();
   const hoy = `${fecha.getFullYear()}-${String(fecha.getMonth() + 1).padStart(2, '0')}-${String(fecha.getDate()).padStart(2, '0')}`;
   const funcionesDeHoy = funciones.filter((f) => f.horario?.startsWith(hoy));
 

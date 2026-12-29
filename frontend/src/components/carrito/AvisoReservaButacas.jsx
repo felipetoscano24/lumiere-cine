@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { ahoraArgentina } from '../../horaArgentina';
 
 // Segundos que faltan para expiraEn. Se calcula contra la hora actual, nunca negativo.
 const segundosRestantes = (expiraEn, ahora) =>
@@ -10,10 +11,10 @@ const dosDigitos = (n) => String(n).padStart(2, '0');
 // Es solo visual: el modal de vencimiento lo dispara useEdicionCarrito.
 const AvisoReservaButacas = ({ carrito, items }) => {
   const expiraEn = carrito.expiraEn;
-  const [ahora, setAhora] = useState(() => Date.now());
+  const [ahora, setAhora] = useState(() => ahoraArgentina());
 
   useEffect(() => {
-    const intervalo = setInterval(() => setAhora(Date.now()), 1000);
+    const intervalo = setInterval(() => setAhora(ahoraArgentina()), 1000);
     return () => clearInterval(intervalo);
   }, []);
 

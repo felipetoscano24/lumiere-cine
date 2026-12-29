@@ -4,6 +4,7 @@ import { useDispatch, useSelector } from 'react-redux';
 import { fetchMisEntradas, invalidarMisEntradas } from '../../redux/ordenesSlice';
 import EntradaCard from './EntradaCard';
 import './Entradas.css';
+import { ahoraArgentina } from '../../horaArgentina';
 
 const moneda = (valor) =>
   Number(valor ?? 0).toLocaleString('es-AR', {
@@ -84,7 +85,7 @@ const HistorialEntradas = () => {
     );
   }
 
-  const ahora = new Date();
+  const ahora = ahoraArgentina();
   const caducadas = entradas.filter((entrada) => estaCaducada(entrada, ahora));
   const vigentes = entradas.filter((entrada) => !estaCaducada(entrada, ahora));
   const visibles = solapa === 'vigentes' ? vigentes : caducadas;

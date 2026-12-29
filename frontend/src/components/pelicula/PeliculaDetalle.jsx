@@ -7,6 +7,7 @@ import FuncionCard from './FuncionCard';
 import IconoButaca from '../cartelera/IconoButaca';
 import { funcionesFuturas, disponibilidad } from '../cartelera/funcionesPelicula';
 import './Detalle.css';
+import { ahoraArgentina } from '../../horaArgentina';
 
 const PeliculaDetalle = () => {
   const { id } = useParams();
@@ -61,7 +62,7 @@ const PeliculaDetalle = () => {
   }
 
   // "En cartelera" = tiene alguna función con horario mayor a ahora.
-  const ahora = new Date();
+  const ahora = ahoraArgentina();
   const enCartelera = funcionesFuturas(funciones, pelicula.id, ahora).length > 0;
 
   if (!enCartelera) {

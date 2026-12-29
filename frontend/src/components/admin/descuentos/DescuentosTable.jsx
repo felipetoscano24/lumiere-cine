@@ -1,4 +1,5 @@
 import BotonAccion from '../ui/BotonAccion';
+import { ahoraArgentina } from '../../../horaArgentina';
 
 // "2026-12-31" -> "31/12/2026" sin pasar por Date (evita correr un día por la zona horaria).
 const formatearFecha = (fecha) => {
@@ -10,7 +11,7 @@ const formatearFecha = (fecha) => {
 // Mismo criterio que el backend: vale hasta el fin del día de vencimiento.
 const estaVencido = (fecha) => {
   if (!fecha) return false;
-  const hoy = new Date();
+  const hoy = ahoraArgentina();
   const hoyISO = `${hoy.getFullYear()}-${String(hoy.getMonth() + 1).padStart(2, '0')}-${String(hoy.getDate()).padStart(2, '0')}`;
   return fecha < hoyISO;
 };
