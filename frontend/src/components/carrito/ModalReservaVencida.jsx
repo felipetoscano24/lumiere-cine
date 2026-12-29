@@ -1,0 +1,82 @@
+import { useDispatch, useSelector } from 'react-redux';
+import { vaciarCarrito } from '../../redux/carritoSlice';
+
+const claseBoton =
+  'cursor-pointer rounded-lg px-4 py-2.5 text-sm font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--morado-texto)]';
+
+// Se terminó el tiempo de reserva: modal obligatorio (no se cierra con Escape ni haciendo clic. Lo dispara useEdicionCarrito con setVencimiento (store) y se muestra una sola vez, en App, fuera del nav 
+const ModalReservaVencida = ({ vencimiento, irA, onCerrar }) => {
+  const { loading: ocupado } = useSelector((state) => state.carrito);
+  const dispatch = useDispatch();
+
+  if (vencimiento === null) return null;
+
+  const hayFuncion = vencimiento.puedeReelegir && vencimiento.funcionId !== null;
+
+  // Vacía el carrito en el backend y después navega. Si no se pudo vaciar, el backend lo limpia solo al pasar el vencimiento.
+  const elegir = async (ruta) => {
+    await dispatch(vaciarCarrito());
+    onCerrar();
+    irA(ruta);
+  };
+
+  const rotarFoco = (evento) => {
+    if (evento.key !== 'Tab') return;
+    evento.preventDefault();
+    const destino = evento.currentTarget.previousElementSibling ?? evento.currentTarget.nextElementSibling;
+    if (destino !== null) destino.focus();
+  };
+
+  return (
+    // onMouseDown: un clic en el fondo no le saca el foco al modal.
+    <div
+      className="fixed inset-0 z-[1200] flex items-center justify-center bg-black/70 p-4 backdrop-blur-md"
+      onMouseDown={(evento) => evento.preventDefault()}
+    >
+      <div
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="vencimiento-titulo"
+        aria-describedby="vencimiento-mensaje"
+        className="flex w-full max-w-md flex-col gap-5 rounded-2xl border border-solid border-[var(--dorado)]/30 bg-[var(--superficie)] p-6 text-left text-[var(--texto)] shadow-2xl shadow-black/60"
+      >
+        <div className="flex flex-col gap-2">
+          <h2 id="vencimiento-titulo" className="m-0 text-xl font-bold text-[var(--dorado-texto)] [font-family:var(--titulos)]">
+            Se terminó el tiempo de reserva
+          </h2>
+          <p id="vencimiento-mensaje" className="m-0 text-sm leading-relaxed text-[var(--texto-suave)]">
+            Las butacas que habías elegido se liberaron y el carrito se vació, incluidos los
+            productos del kiosco. Podés volver a empezar cuando quieras.
+          </p>
+        </div>
+
+        <div className="flex flex-col gap-2">
+          {hayFuncion && (
+            <button
+              type="button"
+              autoFocus
+              disabled={ocupado}
+              onClick={() => elegir(`/funcion/${vencimiento.funcionId}/butacas`)}
+              onKeyDown={rotarFoco}
+              className={`${claseBoton} border-0 bg-[var(--morado)] text-[var(--texto)] hover:bg-[var(--morado-hover)]`}
+            >
+              Elegir butacas de nuevo
+            </button>
+          )}
+          <button
+            type="button"
+            autoFocus={!hayFuncion}
+            disabled={ocupado}
+            onClick={() => elegir('/')}
+            onKeyDown={rotarFoco}
+            className={`${claseBoton} border border-solid border-[var(--borde)] bg-transparent text-[var(--texto)] hover:bg-white/5`}
+          >
+            Volver a la cartelera
+          </button>
+        </div>
+      </div>
+    </div>
+  );
+};
+
+export default ModalReservaVencida;

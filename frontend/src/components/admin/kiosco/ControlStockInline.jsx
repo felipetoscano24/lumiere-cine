@@ -1,0 +1,43 @@
+import { useState } from 'react';
+import { useSelector } from 'react-redux';
+
+
+const ControlStockInline = ({ productoId, stock, onActualizarStock }) => {
+  const [cargando, setCargando] = useState(false);
+  const { rol } = useSelector((state) => state.usuario);
+  const bloqueado = cargando || rol === 'ADMIN_DEMO';
+
+  const manejarCambio = async (nuevoStock) => {
+    if (nuevoStock < 0) return;
+    setCargando(true);
+    // onActualizarStock despacha el thunk: no tira errores (los maneja con res.error).
+    await onActualizarStock(productoId, nuevoStock);
+    setCargando(false);
+  };
+
+  return (
+    <div className="control-stock-container">
+      <button 
+        disabled={bloqueado} 
+        onClick={() => manejarCambio(stock - 1)}
+        className="control-stock-btn"
+      >
+        -
+      </button>
+      
+      <span className="control-stock-valor">
+        {cargando ? '...' : stock}
+      </span>
+      
+      <button 
+        disabled={bloqueado} 
+        onClick={() => manejarCambio(stock + 1)}
+        className="control-stock-btn"
+      >
+        +
+      </button>
+    </div>
+  );
+};
+
+export default ControlStockInline;

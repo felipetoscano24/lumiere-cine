@@ -1,0 +1,341 @@
+.cartelera_contenido {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 40px 24px 96px;
+}
+
+.cartelera_seccion + .cartelera_seccion {
+  margin-top: 64px;
+}
+
+.cartelera_encabezado {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 32px;
+}
+
+.cartelera_titulo {
+  font-family: var(--titulos);
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 32px;
+  color: var(--texto);
+}
+
+.cartelera_cantidad {
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--texto-suave);
+  margin-top: 4px;
+}
+
+.cartelera_filtros {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.filtro {
+  font-family: var(--cuerpo);
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--texto);
+  background-color: var(--superficie);
+  border: 1px solid var(--borde);
+  border-radius: 8px;
+  padding: 8px 12px;
+  cursor: pointer;
+}
+
+.cartelera_sin-resultados {
+  text-align: center;
+  padding: 80px 0;
+  color: var(--texto-suave);
+}
+
+.cartelera_grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 24px;
+  align-items: stretch;
+}
+
+.pelicula-card {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  padding: 14px;
+  border-radius: var(--radio-card);
+  background: var(--superficie);
+  color: var(--texto);
+  font-family: var(--cuerpo);
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  box-shadow: var(--sombra-card);
+  transition: transform 0.3s ease, box-shadow 0.3s ease, filter 0.3s ease;
+}
+
+.pelicula-card:hover,
+.pelicula-card:focus-within {
+  box-shadow: var(--sombra-card-hover);
+}
+
+.pelicula-card:hover {
+  transform: scale(1.03);
+}
+
+@media (hover: hover) {
+  .pelicula-card {
+    filter: brightness(0.8);
+  }
+
+  .pelicula-card:hover,
+  .pelicula-card:focus-within {
+    filter: brightness(1);
+  }
+}
+
+.pelicula-card_fondo {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background-size: cover;
+  background-position: center;
+  filter: blur(30px) brightness(0.35) saturate(1.3);
+  transform: scale(1.3);
+}
+
+.pelicula-card_velo {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(to bottom, transparent, var(--fondo));
+}
+
+.pelicula-card_contenido {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  gap: 12px;
+  text-align: center;
+}
+
+/* Los botones del poster y del titulo son solo una imagen o un texto clickeable */
+.pelicula-card_boton-poster,
+.pelicula-card_boton-titulo {
+  padding: 0;
+  border: none;
+  background: none;
+}
+
+/* Poster */
+.pelicula-card_marco {
+  position: relative;
+}
+
+.pelicula-card_boton-poster {
+  display: block;
+  width: 100%;
+  border-radius: calc(var(--radio-card) - 6px);
+  cursor: pointer;
+}
+
+.pelicula-card_poster {
+  display: block;
+  width: 100%;
+  aspect-ratio: 2 / 3;
+  object-fit: cover;
+  border-radius: calc(var(--radio-card) - 6px);
+  box-shadow: var(--sombra-card);
+}
+
+.pelicula-card_poster.sin-imagen {
+  display: flex;
+}
+
+.pelicula-card_clasificacion {
+  position: absolute;
+  z-index: 1;
+  pointer-events: none;
+  top: 10px;
+  right: 10px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.6);
+  color: var(--texto);
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.pelicula-card_titulo {
+  margin: 0;
+  font-family: var(--titulos);
+  font-size: 1.5rem;
+  line-height: 1.2;
+  font-weight: 700;
+  color: var(--texto);
+  text-align: center;
+  min-height: 2.4em;
+  align-content: center;
+}
+
+.pelicula-card_boton-titulo {
+  display: -webkit-box;
+  width: 100%;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  overflow: hidden;
+  color: inherit;
+  font: inherit;
+  text-align: center;
+  cursor: pointer;
+  font-size: x-large;
+}
+
+.pelicula-card_estreno {
+  margin: 0;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--dorado-texto);
+}
+
+/* Horarios */
+.pelicula-card_funciones {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: auto;
+}
+
+.pelicula-card_funciones-cuerpo {
+  display: flex;
+  align-items: center;
+  min-height: 4.5rem;
+}
+
+.pelicula-card_funciones-cuerpo > .pelicula-card_funciones-grilla {
+  width: 100%;
+}
+
+.pelicula-card_rotulo {
+  margin: 0;
+  font-size: 0.6rem;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: var(--texto-suave);
+}
+
+.pelicula-card_funciones-grilla {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+}
+
+.pelicula-card_funciones-grilla > .pelicula-card_funcion {
+  flex: 0 1 calc((100% - 20px) / 3);
+  min-width: 0;
+}
+
+.pelicula-card_funcion {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  line-height: 1.2;
+  padding: 8px 0;
+  border: 1px solid var(--borde);
+  border-radius: 15px;
+  background: var(--elevado);
+  color: var(--texto);
+  font-family: inherit;
+  cursor: pointer;
+  transition: background 0.2s, border-color 0.2s;
+}
+
+.pelicula-card_hora {
+  font-weight: 700;
+  font-size: 0.85rem;
+}
+
+.pelicula-card_idioma {
+  font-size: 0.6rem;
+  color: var(--dorado-texto);
+}
+
+.pelicula-card_dia {
+  font-size: 0.6rem;
+  color: var(--texto-suave);
+}
+
+.pelicula-card_sin-funciones {
+  margin: 0;
+  font-size: 0.85rem;
+  color: var(--texto-suave);
+}
+
+.pelicula-card_funcion--vip {
+  border-color: var(--dorado);
+}
+
+.pelicula-card_funcion:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.pelicula-card_funcion:disabled .pelicula-card_hora {
+  text-decoration: line-through;
+}
+
+.pelicula-card_agotada {
+  font-size: 0.55rem;
+  color: var(--texto-suave);
+}
+
+.pelicula-card button:focus-visible,
+.filtro:focus-visible {
+  outline: 2px solid var(--morado-texto);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pelicula-card:hover {
+    transform: none;
+  }
+
+  .pelicula-card {
+    transition: box-shadow 0.01s, filter 0.3s ease;
+  }
+}
+
+/* Celular: póster a la izquierda y datos a la derecha, para no tener que bajar tanto. */
+@media (max-width: 639px) {
+  .pelicula-card_contenido {
+    display: grid;
+    grid-template-columns: 112px minmax(0, 1fr);
+    grid-template-rows: auto auto 1fr;
+    column-gap: 14px;
+    align-items: start;
+  }
+
+  .pelicula-card_marco {
+    grid-row: 1 / -1;
+  }
+
+  .pelicula-card_titulo,
+  .pelicula-card_estreno,
+  .pelicula-card_funciones {
+    grid-column: 2;
+    margin-top: 0;
+  }
+
+  .pelicula-card_funciones-grilla {
+    gap: 6px;
+  }
+}

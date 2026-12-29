@@ -1,0 +1,287 @@
+.kiosco_layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 360px;
+  gap: 24px;
+  align-items: start;
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+.kiosco_productos {
+  min-width: 0;
+}
+
+.kiosco_carrito {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin: 32px 0;
+  padding: 20px;
+  border-radius: 16px;
+  background-color: var(--fondo);
+  border: 1px solid var(--borde);
+}
+
+.kiosco_carrito-titulo {
+  font-family: var(--titulos);
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--texto);
+}
+
+.kiosco_carrito-login {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  font-size: 14px;
+  color: var(--texto-suave);
+}
+
+@media (max-width: 1023px) {
+  .kiosco_layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .kiosco_carrito {
+    margin-top: 0;
+    margin-bottom: 48px;
+  }
+}
+
+.kiosco {
+  max-width: 1152px;
+  margin: 0 auto;
+  padding: 32px 24px 96px;
+  text-align: center;
+}
+
+.kiosco_titulo {
+  font-family: var(--titulos);
+  font-size: 30px;
+  font-weight: 700;
+  line-height: 36px;
+  color: var(--texto);
+}
+
+.kiosco_bajada {
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--dorado-texto);
+  margin-top: 4px;
+  margin: 24px;
+}
+
+.kiosco_tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 35px 0;
+  justify-content: center;
+}
+
+.tab {
+  padding: 8px 16px;
+  border-radius: 9999px;
+  font-family: var(--cuerpo);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 20px;
+  color: var(--texto-suave);
+  background-color: var(--superficie);
+  border: 1px solid var(--borde);
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.tab--activa {
+  color: var(--texto);
+  background-color: var(--morado);
+  border-color: var(--morado);
+}
+
+.tab:focus-visible {
+  outline: 2px solid var(--morado-texto);
+  outline-offset: 2px;
+}
+
+.kiosco_grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+}
+
+@media (max-width: 1279px) {
+  .kiosco_grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 767px) {
+  .kiosco_grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.producto-card {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border-radius: 12px;
+  background-color: var(--superficie);
+  border: 1px solid var(--borde);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.producto-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 0 32px color-mix(in srgb, var(--morado-texto) 22%, transparent);
+}
+
+.producto-card_marco {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 1;
+  background-color: var(--elevado);
+}
+
+.producto-card_imagen {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.3s ease;
+}
+
+.producto-card_imagen.sin-imagen {
+  display: flex;
+  background-color: var(--elevado);
+}
+
+.producto-card:hover img.producto-card_imagen {
+  transform: scale(1.05);
+}
+
+.producto-card_descuento {
+  top: 8px;
+  left: 8px;
+}
+
+.producto-card_contenido {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  padding: 16px;
+}
+
+.producto-card_categoria {
+  font-size: 10px;
+  font-weight: 600;
+  line-height: 1.5;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--morado-texto);
+  margin-bottom: 4px;
+}
+
+.producto-card_nombre {
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.25;
+  color: var(--texto);
+  margin-bottom: 4px;
+}
+
+.producto-card_descripcion {
+  flex: 1;
+  font-size: 12px;
+  line-height: 1.625;
+  color: var(--texto-suave);
+}
+
+.producto-card_fila {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.producto-card_precio {
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 28px;
+  color: var(--dorado-texto);
+}
+
+.producto-card_precio-anterior {
+  margin-left: 8px;
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--texto-suave);
+  text-decoration: line-through;
+}
+
+.producto-card_ultimas {
+  font-size: 10px;
+  font-weight: 600;
+  color: var(--error);
+}
+
+.producto-card_agregar {
+  width: 100%;
+  padding: 6.4px 12px;
+  font-size: 12.8px;
+}
+
+/* Contador que reemplaza al boton "Agregar" cuando el producto ya esta en el
+   carrito. Mide lo mismo que el boton para que la tarjeta no cambie de alto. */
+.producto-card_contador {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding: 3px;
+  box-sizing: border-box;
+  border-radius: 8px;
+  background-color: var(--elevado);
+  border: 1px solid var(--morado);
+}
+
+.producto-card_contador-boton {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: none;
+  border-radius: 6px;
+  font-family: var(--cuerpo);
+  font-size: 16px;
+  line-height: 1;
+  color: var(--texto);
+  background-color: var(--morado);
+  cursor: pointer;
+  transition: background-color 0.15s ease, opacity 0.15s ease;
+}
+
+.producto-card_contador-boton:hover:not(:disabled) {
+  background-color: var(--morado-hover);
+}
+
+.producto-card_contador-boton:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.producto-card_contador-boton:focus-visible {
+  outline: 2px solid var(--dorado);
+  outline-offset: 2px;
+}
+
+.producto-card_contador-numero {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--texto);
+}

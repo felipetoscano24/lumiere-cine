@@ -1,0 +1,58 @@
+.espera {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  padding: 24px;
+  box-sizing: border-box;
+  background: var(--fondo);
+  color: var(--texto);
+  font-family: var(--cuerpo);
+}
+
+.espera__logo {
+  height: 88px;
+  margin-bottom: 20px;
+}
+
+.espera__titulo {
+  margin: 0 0 12px;
+  color: var(--texto);
+  font-family: var(--titulos);
+  font-size: 28px;
+  letter-spacing: normal;
+}
+
+.espera__texto {
+  max-width: 380px;
+  margin: 0 auto 28px;
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--texto-suave);
+}
+
+.espera__barra {
+  width: 220px;
+  height: 3px;
+  margin: 0 auto;
+  overflow: hidden;
+  border-radius: 3px;
+  background: var(--borde);
+}
+
+.espera__barra span {
+  display: block;
+  width: 40%;
+  height: 100%;
+  background: var(--dorado-texto);
+  animation: espera-barra 1.4s ease-in-out infinite alternate;
+}
+
+@keyframes espera-barra {
+  from { transform: translateX(0); }
+  to { transform: translateX(150%); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .espera__barra span { animation: none; }
+}
